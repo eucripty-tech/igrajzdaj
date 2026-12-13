@@ -1,0 +1,35 @@
+<div class="auth-wrap">
+  <mat-card class="auth-card" appearance="outlined">
+    <mat-card-content>
+      <div class="auth-head">
+        <span class="auth-icon"><fa-icon [icon]="faRightToBracket" /></span>
+        <h1>Prijava</h1>
+        <p>Dobrodošli nazaj! Prijavite se v svoj račun.</p>
+      </div>
+
+      <form>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-poštni naslov</mat-label>
+          <fa-icon matPrefix class="field-icon" [icon]="faEnvelope" />
+          <input matInput type="email" placeholder="ime@primer.si" autocomplete="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Geslo</mat-label>
+          <fa-icon matPrefix class="field-icon" [icon]="faLock" />
+          <input matInput type="password" autocomplete="current-password" />
+        </mat-form-field>
+
+        <div class="auth-row">
+          <mat-checkbox>Zapomni si me</mat-checkbox>
+          <a href="#">Pozabljeno geslo?</a>
+        </div>
+
+        <button mat-flat-button type="button" class="full-width submit">Prijava</button>
+      </form>
+
+      <p class="auth-footer">Še nimate računa? <a routerLink="/registracija">Registrirajte se</a></p>
+      <p class="demo-note">Prijava je zaenkrat le vizualni osnutek. Delovala bo po izdelavi zalednega dela (Node.js + JWT).</p>
+    </mat-card-content>
+  </mat-card>
+</div>

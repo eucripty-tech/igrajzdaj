@@ -1,0 +1,4 @@
+.nf { text-align: center; padding: 96px 20px; }
+.icon { font-size: 4rem; color: var(--brand); }
+h1 { margin-top: 20px; }
+p { color: var(--muted); margin-bottom: 24px; }

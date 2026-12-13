@@ -1,0 +1,4 @@
+<button type="button" class="slot" [attr.data-status]="status()" [disabled]="status() === 'taken'">
+  <span class="time">{{ time() }}</span>
+  <span class="state">{{ label() }}</span>
+</button>

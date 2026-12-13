@@ -1,0 +1,30 @@
+﻿Teden,Naslov,Opis,Rok,Stanje,Odgovorna oseba
+1. teden,Izbira ideje in imena,"Izbrana aplikacija za rezervacijo športnih igrišč, ime IgrajZdaj.",2026-11-06,zaključeno,Tai Magdic
+1. teden,Opis namena in ciljne skupine,"Problem, ciljna skupina in namen zapisani v README.md.",2026-11-07,zaključeno,Tai Magdic
+1. teden,"Funkcionalnosti, vloge, podatkovni model","Seznam funkcionalnosti, vlogi uporabnik/administrator, tabele users, courts, reservations, reviews.",2026-11-08,zaključeno,Tai Magdic
+1. teden,Osnutki zaslonov,Wireframe osnutki 6 glavnih zaslonov (docs/osnutki).,2026-11-09,zaključeno,Tai Magdic
+1. teden,Seznam in hierarhija komponent,"Načrt layout/, shared/ in pages/ komponent.",2026-11-09,zaključeno,Tai Magdic
+1. teden,Ustvarjanje Angular projekta in README.md,ng new igrajzdaj --routing --style=css,2026-11-10,zaključeno,Tai Magdic
+2. teden,Generiranje komponent z Angular CLI,"ng g c za 17 komponent (layout, shared, pages).",2026-11-12,zaključeno,Tai Magdic
+2. teden,"Glava, navigacija in noga","Komponenti app-header in app-footer, vključeni v app.html.",2026-11-14,zaključeno,Tai Magdic
+2. teden,Osnovna postavitev in poti,"Router z 8 potmi + 404, statične osnovne vsebine strani.",2026-11-16,zaključeno,Tai Magdic
+2. teden,Organizacija map,"Mape layout/, shared/, pages/, models/, data/.",2026-11-17,zaključeno,Tai Magdic
+3. teden,Obrazca za prijavo in registracijo,Vizualna obrazca brez delovanja.,2026-11-19,zaključeno,Tai Magdic
+3. teden,Seznam igrišč s filtri,Kartice igrišč in stranski filtri.,2026-11-21,zaključeno,Tai Magdic
+3. teden,Podrobnosti igrišča in termini,"Mreža terminov, opis, ocene, povzetek rezervacije.",2026-11-22,zaključeno,Tai Magdic
+3. teden,"Moje rezervacije, administracija, O aplikaciji",Statični prikazi seznamov in tabel.,2026-11-24,zaključeno,Tai Magdic
+4. teden,Ločitev ponavljajočih elementov v komponente,"court-card, stat-card, info-card, time-slot, reservation-item, page-title z input().",2026-11-27,zaključeno,Tai Magdic
+4. teden,Odprava podvajanja CSS,"Skupni slogi (auth, grid, panel, status) premaknjeni v styles.scss.",2026-11-29,zaključeno,Tai Magdic
+4. teden,Odzivnost in vizualna hierarhija,"Media queries za tablico in telefon, hamburger meni.",2026-11-30,zaključeno,Tai Magdic
+4. teden,Posodobitev dokumentacije,Dnevnik 1.–4. tedna v README.md.,2026-12-01,zaključeno,Tai Magdic
+5. teden,Namestitev Angular Material,"Tema (M3), 14 vrst Material komponent.",2026-12-04,zaključeno,Tai Magdic
+5. teden,Namestitev Font Awesome,"@fortawesome/angular-fontawesome, ikone uvožene v TS, <fa-icon> v predlogah.",2026-12-06,zaključeno,Tai Magdic
+5. teden,Poenotenje sloga,"Barvna shema, pisave Inter/Poppins, zaobljeni robovi.",2026-12-08,zaključeno,Tai Magdic
+6. teden,Preverjanje prevajanja in zagona,"ng build brez napak in opozoril, brez napak v konzoli.",2026-12-10,zaključeno,Tai Magdic
+6. teden,Test na računalniku in telefonu,Posnetki zaslona 1440 px in 390 px.,2026-12-11,zaključeno,Tai Magdic
+6. teden,Prenova imena in videza,"Ime IgrajZdaj, nova barvna shema.",2026-12-13,zaključeno,Tai Magdic
+6. teden,Končni README.md in predstavitev,"Dopolnjena dokumentacija, PREDSTAVITEV.md.",2026-12-13,zaključeno,Tai Magdic
+6. teden,Oddaja v Moodle,Povezava do Git repozitorija + priloge.,2026-12-14,v delu,Tai Magdic
+Naslednja faza,Node.js + Express zaledni del,"REST API za igrišča, rezervacije in uporabnike.",2027-01,načrtovano,Tai Magdic
+Naslednja faza,Podatkovna baza,MySQL/PostgreSQL tabele po podatkovnem modelu.,2027-01,načrtovano,Tai Magdic
+Naslednja faza,Avtentikacija in avtorizacija,"JWT prijava, authGuard in adminGuard.",2027-02,načrtovano,Tai Magdic

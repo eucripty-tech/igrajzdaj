@@ -1,0 +1,8 @@
+.intro { max-width: 760px; margin-bottom: 28px; }
+.intro h2, .split h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.intro p { color: var(--muted); font-size: 1.05rem; }
+.split { align-items: start; gap: 40px; }
+.contact { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
+.contact li { display: flex; align-items: center; gap: 12px; }
+.contact fa-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-grid; place-items: center; background: var(--brand-light); color: var(--brand); }
+.contact-form button fa-icon { margin-right: 6px; }

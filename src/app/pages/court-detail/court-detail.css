@@ -1,0 +1,59 @@
+.rating-pill { background: rgba(255, 255, 255, .15); padding: 8px 14px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.rating-pill fa-icon { color: #ffd166; }
+
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; margin-top: 32px; align-items: start; }
+.main-col { min-width: 0; }
+
+.cover {
+  height: 220px; border-radius: var(--radius); margin-bottom: 20px;
+  display: grid; place-items: center; font-size: 5rem; color: rgba(255, 255, 255, .9);
+  background: linear-gradient(135deg, #1f8a52, #0e5a35);
+}
+.cover[data-sport='kosarka'] { background: linear-gradient(135deg, #f08a24, #b4530b); }
+.cover[data-sport='tenis'] { background: linear-gradient(135deg, #c8643b, #8d3a1c); }
+.cover[data-sport='odbojka'] { background: linear-gradient(135deg, #2b8fd1, #135d8f); }
+
+.tabs-card { background: var(--surface); overflow: hidden; }
+.tab-body { padding: 22px 24px 26px; }
+.tab-body h3 { font-size: 1rem; margin: 6px 0 12px; }
+.tab-body h3 fa-icon { color: var(--brand); margin-right: 6px; }
+.tab-body h3:not(:first-child) { margin-top: 24px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.legend { display: flex; gap: 18px; margin-top: 16px; font-size: .85rem; color: var(--muted); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 4px; }
+.dot.free { background: #f4f5ff; border: 1.5px solid #c7cbff; }
+.dot.taken { background: #f3f4f3; border: 1.5px solid #e3e6e3; }
+.dot.selected { background: var(--brand); }
+
+.features { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.features li { display: flex; align-items: center; gap: 10px; }
+.features fa-icon { color: var(--brand); width: 20px; }
+
+.review { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.review:last-child { border-bottom: 0; }
+.review-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.review p { margin: 6px 0 0; }
+.stars { color: #b45309; font-weight: 600; }
+
+.summary { position: sticky; top: 88px; }
+.summary mat-card { background: var(--surface); padding: 6px; }
+dl { margin: 12px 0; }
+dl div { display: flex; justify-content: space-between; padding: 8px 0; }
+dt { color: var(--muted); }
+dt fa-icon { width: 18px; margin-right: 6px; color: var(--brand); }
+dd { margin: 0; font-weight: 600; }
+.total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 4px; font-size: 1.1rem; }
+.total strong { font-size: 1.4rem; color: var(--brand-dark); }
+.summary-actions { padding: 8px 16px !important; }
+.summary-actions a { height: 48px; }
+.note { font-size: .82rem; color: var(--muted); padding: 0 16px 12px; margin: 0; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+@media (max-width: 600px) {
+  .features { grid-template-columns: 1fr; }
+  .cover { height: 150px; font-size: 3.5rem; }
+  .tab-body { padding: 16px; }
+}

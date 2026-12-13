@@ -1,0 +1,50 @@
+<mat-toolbar class="toolbar">
+  <div class="container bar">
+    <a routerLink="/" class="logo" aria-label="IgrajZdaj domov">
+      <span class="logo-icon"><fa-icon [icon]="faBolt" /></span>
+      <span>Igraj<strong>Zdaj</strong></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Glavna navigacija">
+      <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Domov</a>
+      <a mat-button routerLink="/igrisca" routerLinkActive="active">Igrišča</a>
+      <a mat-button routerLink="/moje-rezervacije" routerLinkActive="active">Moje rezervacije</a>
+      <a mat-button routerLink="/o-aplikaciji" routerLinkActive="active">O aplikaciji</a>
+    </nav>
+
+    <div class="actions">
+      <a mat-stroked-button routerLink="/prijava" class="hide-sm">Prijava</a>
+      <a mat-flat-button routerLink="/registracija" class="hide-sm">Registracija</a>
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Uporabniški meni" class="user-btn">
+        <fa-icon [icon]="faCircleUser" size="lg" />
+      </button>
+      <button mat-icon-button [matMenuTriggerFor]="mobileMenu" aria-label="Odpri meni" class="show-sm">
+        <fa-icon [icon]="faBars" />
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+
+<!-- Uporabniški meni (prikaz za prijavljenega uporabnika – zaenkrat statično) -->
+<mat-menu #userMenu="matMenu" xPosition="before">
+  <div class="menu-user">
+    <strong>Ana Novak</strong>
+    <small>ana.novak&#64;email.si</small>
+  </div>
+  <mat-divider />
+  <a mat-menu-item routerLink="/moje-rezervacije"><fa-icon class="mi" [icon]="faListCheck" />Moje rezervacije</a>
+  <a mat-menu-item routerLink="/admin"><fa-icon class="mi" [icon]="faUserShield" />Administracija</a>
+  <mat-divider />
+  <a mat-menu-item routerLink="/prijava"><fa-icon class="mi" [icon]="faRightFromBracket" />Odjava</a>
+</mat-menu>
+
+<!-- Mobilni meni -->
+<mat-menu #mobileMenu="matMenu" xPosition="before">
+  <a mat-menu-item routerLink="/">Domov</a>
+  <a mat-menu-item routerLink="/igrisca">Igrišča</a>
+  <a mat-menu-item routerLink="/moje-rezervacije">Moje rezervacije</a>
+  <a mat-menu-item routerLink="/o-aplikaciji">O aplikaciji</a>
+  <mat-divider />
+  <a mat-menu-item routerLink="/prijava"><fa-icon class="mi" [icon]="faRightToBracket" />Prijava</a>
+  <a mat-menu-item routerLink="/registracija"><fa-icon class="mi" [icon]="faUserPlus" />Registracija</a>
+</mat-menu>

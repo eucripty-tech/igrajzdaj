@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sl"><head><meta charset="utf-8"><title>IgrajZdaj – osnutki zaslonov</title>
+<style>
+body{margin:0;background:#eceef3;font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#333;padding:30px}
+.frame{width:1000px;background:#fff;border:2px solid #555;border-radius:10px;margin:0 auto 40px;padding:0 0 20px;page-break-after:always}
+.cap{font-family:Arial,sans-serif;font-weight:bold;background:#555;color:#fff;padding:8px 14px;border-radius:8px 8px 0 0}
+.nav{display:flex;align-items:center;gap:14px;border-bottom:2px solid #999;padding:12px 18px}
+.box{border:2px dashed #888;border-radius:8px;padding:10px;background:#fafafa}
+.x{background:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 8px,#e6e6e6 8px,#e6e6e6 16px)}
+.row{display:flex;gap:14px}.col{display:flex;flex-direction:column;gap:10px}
+.btn{border:2px solid #555;border-radius:20px;padding:4px 14px;display:inline-block;font-size:13px}
+.btn.f{background:#555;color:#fff}
+.in{border:2px solid #999;border-radius:6px;height:30px;line-height:30px;padding:0 8px;font-size:12px;color:#888}
+.l{height:10px;background:#ccc;border-radius:5px;margin:6px 0}
+.wrap{padding:16px 18px}
+.note{font-family:Arial;font-size:11px;color:#c0392b;margin-top:4px}
+h3{margin:0 0 6px;font-size:16px}
+.tbl div{display:flex;border-bottom:1px solid #bbb;padding:6px 0;font-size:12px}.tbl span{flex:1}
+</style></head><body>
+
+<div class="frame" id="w1"><div class="cap">Osnutek 1 – Domača stran (/)</div>
+ <div class="nav"><b>⚡ IgrajZdaj</b><span>Domov</span><span>Igrišča</span><span>Moje rezervacije</span><span>O aplikaciji</span><span style="flex:1"></span><span class="btn">Prijava</span><span class="btn f">Registracija</span><span>👤</span></div>
+ <div class="wrap"><div class="row">
+  <div class="box x" style="flex:1.4;height:210px"><h3>HERO: naslov + opis</h3><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><br><span class="btn f">Poišči igrišče</span> <span class="btn">Ustvari račun</span></div>
+  <div class="box" style="flex:1"><h3>Hitro iskanje</h3><div class="col"><div class="in">Šport ▾</div><div class="in">Kraj ▾</div><div class="in">Datum</div><span class="btn f">Prikaži termine</span></div></div>
+ </div>
+ <div class="row" style="margin-top:14px"><div class="box" style="flex:1">stat-card</div><div class="box" style="flex:1">stat-card</div><div class="box" style="flex:1">stat-card</div><div class="box" style="flex:1">stat-card</div></div>
+ <h3 style="margin-top:14px">Vaša naslednja rezervacija</h3><div class="box">reservation-item [datum | igrišče, ura, kraj | gumbi]</div>
+ <h3 style="margin-top:14px">Priljubljena igrišča</h3>
+ <div class="row"><div class="box x" style="flex:1;height:120px">court-card</div><div class="box x" style="flex:1;height:120px">court-card</div><div class="box x" style="flex:1;height:120px">court-card</div></div>
+ <h3 style="margin-top:14px">Kako deluje?</h3>
+ <div class="row"><div class="box" style="flex:1">info-card 1</div><div class="box" style="flex:1">info-card 2</div><div class="box" style="flex:1">info-card 3</div></div>
+ </div><div class="box" style="margin:0 18px">NOGA: opis | navigacija | informacije | kontakt</div></div>
+
+<div class="frame" id="w2"><div class="cap">Osnutek 2 – Seznam igrišč (/igrisca)</div>
+ <div class="nav"><b>⚡ IgrajZdaj</b><span>… navigacija …</span></div>
+ <div class="box x" style="margin:12px 18px">page-title: Športna igrišča</div>
+ <div class="wrap row">
+  <div class="box col" style="width:230px"><h3>Filtri</h3><div class="in">Iskanje</div><div class="in">Šport ▾</div><div class="in">Kraj ▾</div><div>Cena ——●——</div><div>☑ Razsvetljava<br>☐ Pokrito<br>☐ Garderobe</div><span class="btn f">Uporabi filtre</span></div>
+  <div style="flex:1"><div class="row" style="justify-content:space-between"><span>6 igrišč najdenih</span><span><span class="btn">Vsa</span> <span class="btn">Prosto danes</span> <span class="btn">4,5+</span></span></div>
+   <div class="row" style="margin-top:12px"><div class="box x" style="flex:1;height:150px">court-card</div><div class="box x" style="flex:1;height:150px">court-card</div><div class="box x" style="flex:1;height:150px">court-card</div></div>
+   <div class="row" style="margin-top:12px"><div class="box x" style="flex:1;height:150px">court-card</div><div class="box x" style="flex:1;height:150px">court-card</div><div class="box x" style="flex:1;height:150px">court-card</div></div></div>
+ </div></div>
+
+<div class="frame" id="w3"><div class="cap">Osnutek 3 – Podrobnosti igrišča in rezervacija (/igrisca/:id)</div>
+ <div class="nav"><b>⚡ IgrajZdaj</b><span>… navigacija …</span></div>
+ <div class="box x" style="margin:12px 18px">page-title: ime igrišča, naslov, ocena</div>
+ <div class="wrap row">
+  <div style="flex:1" class="col"><div class="box x" style="height:120px">slika / ikona športa</div>
+   <div class="box"><div><b>[Prosti termini]</b> | Opis in oprema | Ocene</div><br>Dan: <span class="btn f">pet 18.</span> <span class="btn">sob 19.</span> <span class="btn">ned 20.</span><br><br>
+   <div class="row" style="flex-wrap:wrap;gap:8px">
+    <div class="box">08:00</div><div class="box">09:00</div><div class="box x">10:00</div><div class="box x">11:00</div><div class="box">12:00</div><div class="box">13:00</div><div class="box" style="background:#555;color:#fff">18:00</div><div class="box">20:00</div></div>
+   <div class="note">time-slot komponenta (prosto / zasedeno / izbrano)</div></div></div>
+  <div class="box col" style="width:260px"><h3>Povzetek rezervacije</h3><div class="l"></div><div class="l"></div><div class="l"></div><b>Skupaj: 45 €</b><span class="btn f">Potrdi rezervacijo</span></div>
+ </div></div>
+
+<div class="frame" id="w4"><div class="cap">Osnutek 4 – Prijava in registracija (/prijava, /registracija)</div>
+ <div class="wrap row" style="justify-content:center;gap:40px">
+  <div class="box col" style="width:320px;align-items:stretch"><div style="text-align:center">(ikona)<h3>Prijava</h3></div><div class="in">✉ E-pošta</div><div class="in">🔒 Geslo</div><div>☐ Zapomni si me &nbsp; <u>Pozabljeno geslo?</u></div><span class="btn f" style="text-align:center">Prijava</span><div style="text-align:center;font-size:12px">Še nimate računa? <u>Registracija</u></div></div>
+  <div class="box col" style="width:420px"><div style="text-align:center">(ikona)<h3>Ustvari račun</h3></div><div class="row"><div class="in" style="flex:1">Ime</div><div class="in" style="flex:1">Priimek</div></div><div class="row"><div class="in" style="flex:1">E-pošta</div><div class="in" style="flex:1">Telefon</div></div><div class="row"><div class="in" style="flex:1">Geslo</div><div class="in" style="flex:1">Ponovi geslo</div></div><div>☐ Strinjam se s pogoji</div><span class="btn f" style="text-align:center">Registracija</span></div>
+ </div></div>
+
+<div class="frame" id="w5"><div class="cap">Osnutek 5 – Moje rezervacije in administracija (/moje-rezervacije, /admin)</div>
+ <div class="wrap row">
+  <div class="col" style="flex:1"><h3>Moje rezervacije</h3><div class="row"><div class="box" style="flex:1">stat</div><div class="box" style="flex:1">stat</div><div class="box" style="flex:1">stat</div></div><div><b>[Prihajajoče]</b> | Pretekle</div><div class="box">reservation-item</div><div class="box">reservation-item</div><div class="box">reservation-item</div></div>
+  <div class="col" style="flex:1.3"><h3>Administracija (samo administrator)</h3><div class="row"><div class="box" style="flex:1">stat</div><div class="box" style="flex:1">stat</div><div class="box" style="flex:1">stat</div><div class="box" style="flex:1">stat</div></div><div><b>[Rezervacije]</b> | Igrišča | Uporabniki</div>
+   <div class="box tbl"><div><b style="flex:1">ID</b><b style="flex:2">Igrišče</b><b style="flex:1">Uporabnik</b><b style="flex:1">Stanje</b><b>⋮</b></div><div><span>#1</span><span style="flex:2">…</span><span>…</span><span>potrjena</span>⋮</div><div><span>#2</span><span style="flex:2">…</span><span>…</span><span>v čakanju</span>⋮</div><div><span>#3</span><span style="flex:2">…</span><span>…</span><span>preklicana</span>⋮</div></div></div>
+ </div></div>
+
+<div class="frame" id="w6" style="width:820px"><div class="cap">Osnutek 6 – Mobilni prikaz (zaslon &lt; 900 px)</div>
+ <div class="wrap row" style="justify-content:center;gap:30px">
+  <div class="box col" style="width:220px;height:420px"><div class="row" style="justify-content:space-between"><b>⚡ IgrajZdaj</b><span>👤 ☰</span></div><div class="box x" style="height:110px">hero</div><div class="box">hitro iskanje</div><div class="box">stat</div><div class="box">stat</div><div class="note">Elementi se zložijo v en stolpec.</div></div>
+  <div class="box col" style="width:220px;height:420px"><div class="row" style="justify-content:space-between"><b>⚡ IgrajZdaj</b><span>👤 ☰</span></div><div class="box" style="margin-left:60px">Meni:<br>Domov<br>Igrišča<br>Moje rezervacije<br>O aplikaciji<br>Prijava<br>Registracija</div><div class="note">Navigacija se skrije v hamburger meni (mat-menu).</div></div>
+ </div></div>
+</body></html>

@@ -1,0 +1,27 @@
+<mat-card appearance="outlined" class="court-card">
+  <div class="cover" [attr.data-sport]="court().sport">
+    <fa-icon class="cover-icon" [icon]="sportIcon()" />
+    <span class="badge">{{ court().sportLabel }}</span>
+    <span class="rating"><fa-icon [icon]="faStar" /> {{ court().rating }}</span>
+  </div>
+
+  <mat-card-content class="content">
+    <h3>{{ court().name }}</h3>
+    <p class="loc"><fa-icon [icon]="faLocationDot" /> {{ court().city }}</p>
+    <div class="tags">
+      <span class="tag">
+        <fa-icon [icon]="court().indoor ? faWarehouse : faSun" />
+        {{ court().indoor ? 'Pokrito' : 'Zunanje' }}
+      </span>
+      @if (court().lighting) {
+        <span class="tag"><fa-icon [icon]="faLightbulb" /> Razsvetljava</span>
+      }
+      <span class="tag">{{ court().surface }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="actions">
+    <span class="price">{{ court().pricePerHour }} € <small>/ uro</small></span>
+    <a mat-flat-button [routerLink]="['/igrisca', court().id]">Rezerviraj</a>
+  </mat-card-actions>
+</mat-card>

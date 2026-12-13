@@ -1,0 +1,96 @@
+<app-page-title [title]="court().name" [subtitle]="court().address" [icon]="sportIcon()">
+  <span class="rating-pill"><fa-icon [icon]="faStar" /> {{ court().rating }} ({{ court().reviewsCount }} ocen)</span>
+</app-page-title>
+
+<div class="container layout">
+  <section class="main-col">
+    <div class="cover" [attr.data-sport]="court().sport">
+      <fa-icon [icon]="sportIcon()" />
+    </div>
+
+    <mat-card appearance="outlined" class="tabs-card">
+      <mat-tab-group mat-stretch-tabs="false" animationDuration="200ms">
+        <!-- Zavihek: prosti termini -->
+        <mat-tab label="Prosti termini">
+          <div class="tab-body">
+            <h3><fa-icon [icon]="faCalendarDay" /> Izberi dan</h3>
+            <mat-chip-listbox aria-label="Izbira dneva" value="18">
+              @for (d of days; track d.value) {
+                <mat-chip-option [value]="d.value">{{ d.label }}</mat-chip-option>
+              }
+            </mat-chip-listbox>
+
+            <h3><fa-icon [icon]="faClock" /> Izberi uro</h3>
+            <div class="slots">
+              @for (slot of slots; track slot.time) {
+                <app-time-slot [time]="slot.time" [status]="slot.status" />
+              }
+            </div>
+            <div class="legend">
+              <span><i class="dot free"></i> Prosto</span>
+              <span><i class="dot taken"></i> Zasedeno</span>
+              <span><i class="dot selected"></i> Izbrano</span>
+            </div>
+          </div>
+        </mat-tab>
+
+        <!-- Zavihek: opis -->
+        <mat-tab label="Opis in oprema">
+          <div class="tab-body">
+            <p>{{ court().description }}</p>
+            <ul class="features">
+              <li><fa-icon [icon]="faRulerCombined" /> Podlaga: {{ court().surface }}</li>
+              <li><fa-icon [icon]="faWarehouse" /> {{ court().indoor ? 'Pokrito igrišče' : 'Zunanje igrišče' }}</li>
+              <li><fa-icon [icon]="faLightbulb" /> {{ court().lighting ? 'Razsvetljava za večerno igro' : 'Brez razsvetljave' }}</li>
+              <li><fa-icon [icon]="faShower" /> Garderobe in tuši</li>
+              <li><fa-icon [icon]="faSquareParking" /> Brezplačno parkirišče</li>
+              <li><fa-icon [icon]="faClock" /> Odprto {{ court().openFrom }} – {{ court().openTo }}</li>
+            </ul>
+          </div>
+        </mat-tab>
+
+        <!-- Zavihek: ocene -->
+        <mat-tab label="Ocene">
+          <div class="tab-body reviews">
+            @for (r of reviews; track r.id) {
+              <div class="review">
+                <div class="review-head">
+                  <strong>{{ r.author }}</strong>
+                  <span class="stars">
+                    <fa-icon [icon]="faStar" /> {{ r.rating }}/5
+                  </span>
+                  <span class="muted">{{ r.date }}</span>
+                </div>
+                <p>{{ r.comment }}</p>
+              </div>
+            }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  </section>
+
+  <!-- Povzetek rezervacije -->
+  <aside class="summary">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Povzetek rezervacije</mat-card-title>
+        <mat-card-subtitle>{{ court().sportLabel }} · {{ court().city }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <dl>
+          <div><dt><fa-icon [icon]="faCalendarDay" /> Datum</dt><dd>petek, 18. 12. 2026</dd></div>
+          <div><dt><fa-icon [icon]="faClock" /> Termin</dt><dd>18:00 – 19:00</dd></div>
+          <div><dt><fa-icon [icon]="faLocationDot" /> Lokacija</dt><dd>{{ court().city }}</dd></div>
+          <div><dt><fa-icon [icon]="faEuroSign" /> Cena</dt><dd>{{ court().pricePerHour }} €</dd></div>
+        </dl>
+        <mat-divider />
+        <div class="total"><span>Skupaj</span><strong>{{ court().pricePerHour }},00 €</strong></div>
+      </mat-card-content>
+      <mat-card-actions class="summary-actions">
+        <a mat-flat-button routerLink="/moje-rezervacije" class="full-width">Potrdi rezervacijo</a>
+      </mat-card-actions>
+      <p class="note"><fa-icon [icon]="faCircleInfo" /> Plačilo na lokaciji. Brezplačna odpoved do 24 ur pred terminom.</p>
+    </mat-card>
+  </aside>
+</div>

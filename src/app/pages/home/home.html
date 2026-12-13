@@ -1,0 +1,111 @@
+<!-- Uvodni del -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow"><fa-icon [icon]="faBolt" /> Rezervacija v manj kot minuti</span>
+      <h1>Najdi prosto igrišče in <span>igraj zdaj.</span></h1>
+      <p>
+        IgrajZdaj na enem mestu združuje nogometna, košarkarska, teniška in odbojkarska igrišča.
+        Preveri proste termine, rezerviraj in pridi igrat.
+      </p>
+      <div class="hero-actions">
+        <a mat-flat-button routerLink="/igrisca">Poišči igrišče</a>
+        <a mat-stroked-button routerLink="/registracija" class="light">Ustvari račun</a>
+      </div>
+    </div>
+
+    <mat-card class="search-card">
+      <h2><fa-icon [icon]="faMagnifyingGlass" /> Hitro iskanje</h2>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Šport</mat-label>
+        <mat-select value="nogomet">
+          @for (s of sports; track s.value) {
+            <mat-option [value]="s.value">{{ s.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Kraj</mat-label>
+        <mat-select value="Ljubljana">
+          @for (c of cities; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Datum</mat-label>
+        <input matInput type="date" value="2026-12-18" />
+      </mat-form-field>
+      <a mat-flat-button routerLink="/igrisca" class="full-width">Prikaži proste termine</a>
+    </mat-card>
+  </div>
+</section>
+
+<!-- Statistika -->
+<section class="container stats">
+  <div class="grid-4">
+    <app-stat-card [icon]="faMapLocationDot" value="120+" label="igrišč po Sloveniji" />
+    <app-stat-card [icon]="faCalendarCheck" value="8.400" label="rezervacij ta mesec" tone="orange" />
+    <app-stat-card [icon]="faPeopleGroup" value="3.250" label="aktivnih uporabnikov" tone="blue" />
+    <app-stat-card [icon]="faStar" value="4,8" label="povprečna ocena" tone="purple" />
+  </div>
+</section>
+
+<!-- Naslednja rezervacija -->
+<section class="container section next">
+  <div class="section-head">
+    <div>
+      <h2>Vaša naslednja rezervacija</h2>
+      <p>Hiter pregled prihajajočega termina.</p>
+    </div>
+    <a routerLink="/moje-rezervacije" class="more">Vse rezervacije <fa-icon [icon]="faArrowRight" /></a>
+  </div>
+  <app-reservation-item [reservation]="nextReservation" />
+</section>
+
+<!-- Priljubljena igrišča -->
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <h2>Priljubljena igrišča</h2>
+      <p>Najbolje ocenjena igrišča ta teden.</p>
+    </div>
+    <a routerLink="/igrisca" class="more">Vsa igrišča <fa-icon [icon]="faArrowRight" /></a>
+  </div>
+  <div class="grid-3">
+    @for (court of featured; track court.id) {
+      <app-court-card [court]="court" />
+    }
+  </div>
+</section>
+
+<!-- Kako deluje -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center-head">
+      <div>
+        <h2>Kako deluje?</h2>
+        <p>Do igrišča v treh preprostih korakih.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <app-info-card step="01" [icon]="faMagnifyingGlass" title="Poišči igrišče"
+        text="Izberi šport, kraj in datum ter preglej razpoložljiva igrišča." />
+      <app-info-card step="02" [icon]="faCalendarCheck" title="Izberi termin"
+        text="Na koledarju izberi prost termin in potrdi rezervacijo." />
+      <app-info-card step="03" [icon]="faFutbol" title="Pridi igrat"
+        text="Potrdilo prejmeš po e-pošti, rezervacijo pa upravljaš v svojem profilu." />
+    </div>
+  </div>
+</section>
+
+<!-- Poziv k akciji -->
+<section class="container section">
+  <div class="cta">
+    <div>
+      <h2>Upravljate športni objekt?</h2>
+      <p>Dodajte svoja igrišča v IgrajZdaj in upravljajte rezervacije na enem mestu.</p>
+    </div>
+    <a mat-flat-button routerLink="/o-aplikaciji">Kontaktirajte nas</a>
+  </div>
+</section>

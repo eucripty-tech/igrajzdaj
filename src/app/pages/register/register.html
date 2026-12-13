@@ -1,0 +1,62 @@
+<div class="auth-wrap">
+  <mat-card class="auth-card wide" appearance="outlined">
+    <mat-card-content>
+      <div class="auth-head">
+        <span class="auth-icon"><fa-icon [icon]="faUserPlus" /></span>
+        <h1>Ustvari račun</h1>
+        <p>Registracija je brezplačna in traja manj kot minuto.</p>
+      </div>
+
+      <form>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ime</mat-label>
+            <fa-icon matPrefix class="field-icon" [icon]="faUser" />
+            <input matInput autocomplete="given-name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Priimek</mat-label>
+            <input matInput autocomplete="family-name" />
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>E-poštni naslov</mat-label>
+            <fa-icon matPrefix class="field-icon" [icon]="faEnvelope" />
+            <input matInput type="email" autocomplete="email" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Telefon</mat-label>
+            <fa-icon matPrefix class="field-icon" [icon]="faPhone" />
+            <input matInput type="tel" autocomplete="tel" />
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Geslo</mat-label>
+            <fa-icon matPrefix class="field-icon" [icon]="faLock" />
+            <input matInput type="password" autocomplete="new-password" />
+            <mat-hint>Najmanj 8 znakov</mat-hint>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Ponovi geslo</mat-label>
+            <fa-icon matPrefix class="field-icon" [icon]="faLock" />
+            <input matInput type="password" autocomplete="new-password" />
+          </mat-form-field>
+        </div>
+
+        <div class="checks">
+          <mat-checkbox>Strinjam se s pogoji uporabe in politiko zasebnosti</mat-checkbox>
+          <mat-checkbox>Želim prejemati obvestila o novih igriščih</mat-checkbox>
+        </div>
+
+        <button mat-flat-button type="button" class="full-width submit">Registracija</button>
+      </form>
+
+      <p class="auth-footer">Že imate račun? <a routerLink="/prijava">Prijavite se</a></p>
+      <p class="demo-note">Registracija je zaenkrat le vizualni osnutek. Podatki se bodo shranjevali v podatkovno bazo po izdelavi zalednega dela.</p>
+    </mat-card-content>
+  </mat-card>
+</div>

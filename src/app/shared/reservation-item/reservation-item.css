@@ -1,0 +1,27 @@
+.item {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+}
+.date {
+  width: 72px; flex: none; text-align: center;
+  background: var(--brand-light); color: var(--brand-dark);
+  border-radius: 12px; padding: 8px 4px;
+  display: flex; flex-direction: column;
+}
+.month { font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.day { font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+.weekday { font-size: .72rem; }
+.info { flex: 1; min-width: 0; }
+.top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+h3 { font-size: 1.05rem; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .9rem; }
+.meta fa-icon { color: var(--brand); margin-right: 4px; }
+.id { font-family: monospace; }
+.buttons { display: flex; gap: 6px; }
+.cancel { color: #b42318; }
+
+@media (max-width: 700px) {
+  .item { flex-wrap: wrap; }
+  .buttons { width: 100%; justify-content: flex-end; }
+}

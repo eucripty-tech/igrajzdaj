@@ -1,0 +1,27 @@
+<article class="item">
+  <div class="date">
+    <span class="month">{{ reservation().month }}</span>
+    <span class="day">{{ reservation().day }}</span>
+    <span class="weekday">{{ reservation().weekday }}</span>
+  </div>
+
+  <div class="info">
+    <div class="top">
+      <h3>{{ reservation().courtName }}</h3>
+      <span [class]="statusClass(reservation().status)">{{ reservation().status }}</span>
+    </div>
+    <div class="meta">
+      <span><fa-icon [icon]="faClock" /> {{ reservation().from }} – {{ reservation().to }}</span>
+      <span><fa-icon [icon]="faLocationDot" /> {{ reservation().city }}</span>
+      <span><fa-icon [icon]="faEuroSign" /> {{ reservation().price }} €</span>
+      <span class="id">#{{ reservation().id }}</span>
+    </div>
+  </div>
+
+  @if (showActions()) {
+    <div class="buttons">
+      <a mat-stroked-button [routerLink]="['/igrisca', reservation().courtId]">Igrišče</a>
+      <button mat-button class="cancel"><fa-icon [icon]="faXmark" /> Prekliči</button>
+    </div>
+  }
+</article>

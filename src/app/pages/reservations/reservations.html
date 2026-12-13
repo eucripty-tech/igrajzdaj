@@ -1,0 +1,28 @@
+<app-page-title title="Moje rezervacije" subtitle="Pregled in upravljanje vaših terminov." [icon]="faListCheck">
+  <a mat-flat-button routerLink="/igrisca" class="new-btn"><fa-icon [icon]="faPlus" /> Nova rezervacija</a>
+</app-page-title>
+
+<div class="container content">
+  <div class="grid-3 stats">
+    <app-stat-card [icon]="faCalendarCheck" [value]="'' + upcoming.length" label="prihajajoče rezervacije" />
+    <app-stat-card [icon]="faClockRotateLeft" value="12" label="odigranih terminov" tone="blue" />
+    <app-stat-card [icon]="faEuroSign" value="384 €" label="skupaj porabljeno" tone="orange" />
+  </div>
+
+  <mat-tab-group mat-stretch-tabs="false" class="tabs">
+    <mat-tab label="Prihajajoče ({{ upcoming.length }})">
+      <div class="list">
+        @for (r of upcoming; track r.id) {
+          <app-reservation-item [reservation]="r" />
+        }
+      </div>
+    </mat-tab>
+    <mat-tab label="Pretekle ({{ past.length }})">
+      <div class="list">
+        @for (r of past; track r.id) {
+          <app-reservation-item [reservation]="r" [showActions]="false" />
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

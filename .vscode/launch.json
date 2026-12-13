@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Namestitev (Node.js, paketi, Git)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "zsh .vscode/setup-mac.sh",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

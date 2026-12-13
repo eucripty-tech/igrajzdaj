@@ -1,0 +1,117 @@
+/* Globalni slogi aplikacije IgrajZdaj */
+@use '@angular/material' as mat;
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: (
+      plain-family: 'Inter, Roboto, sans-serif',
+      brand-family: 'Inter, Roboto, sans-serif',
+    ),
+    density: 0,
+  ));
+  /* lastna barva blagovne znamke IgrajZdaj */
+  --mat-sys-primary: #4f46e5;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e0e3ff;
+  --mat-sys-on-primary-container: #1e1b4b;
+  --mat-sys-secondary-container: #e0e3ff;
+  --mat-sys-on-secondary-container: #1e1b4b;
+}
+
+:root {
+  --brand: #4f46e5;
+  --brand-dark: #1e1b4b;
+  --brand-light: #eef0ff;
+  --accent: #f97316;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1a1b2e;
+  --muted: #64668a;
+  --border: #e4e6f0;
+  --radius: 20px;
+  --heading: 'Poppins', Inter, sans-serif;
+  --shadow: 0 2px 12px rgba(30, 27, 75, 0.07);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5rem; font-family: var(--heading); font-weight: 700; letter-spacing: -0.01em; }
+a { color: var(--brand); }
+
+/* Postavitev */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section { padding-block: 56px; }
+.section-alt { background: var(--surface); border-block: 1px solid var(--border); }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.section-head h2 { font-size: 1.6rem; margin: 0; }
+.section-head p { margin: 4px 0 0; color: var(--muted); }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+.grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding-block: 36px; }
+}
+
+/* Skupni slogi kartic in obrazcev */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.full-width { width: 100%; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+.field-icon { color: var(--muted); margin: 0 10px 0 12px; }
+
+/* Avtentikacijske strani (prijava, registracija) */
+.auth-wrap { min-height: calc(100vh - 64px - 260px); display: grid; place-items: center; padding: 48px 20px; }
+.auth-card { width: 100%; max-width: 460px; padding: 12px 8px; border-radius: var(--radius) !important; }
+.auth-card.wide { max-width: 620px; }
+.auth-head { text-align: center; margin-bottom: 20px; }
+.auth-head .auth-icon { width: 56px; height: 56px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--brand-light); color: var(--brand); font-size: 1.4rem; margin-bottom: 12px; }
+.auth-head h1 { font-size: 1.6rem; }
+.auth-head p { color: var(--muted); margin: 0; }
+.auth-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 16px; flex-wrap: wrap; gap: 8px; font-size: .9rem; }
+.auth-footer { text-align: center; margin-top: 18px; color: var(--muted); font-size: .95rem; }
+.demo-note { margin-top: 16px; font-size: .82rem; background: #fff8e6; border: 1px solid #fde3a7; color: #7a5300; padding: 10px 12px; border-radius: 10px; }
+
+/* Status oznake */
+.status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.status-potrjena { background: #e3f6ea; color: #136c3a; }
+.status-cakanje { background: #fff4dc; color: #8a5a00; }
+.status-preklicana { background: #fde8e8; color: #a02424; }
+.status-zakljucena { background: #eceff1; color: #455a64; }
+.role-admin { background: #ede7f6; color: #5b2ea6; }
+.role-user { background: #e3f2fd; color: #0d5aa7; }
+
+/* Material prilagoditve */
+.mat-mdc-card { border-radius: var(--radius) !important; }
+.mat-mdc-menu-item .mi { width: 20px; margin-right: 10px; color: var(--muted); }

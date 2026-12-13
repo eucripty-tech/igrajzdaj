@@ -1,0 +1,13 @@
+.content { margin-top: 32px; }
+.stats { margin-bottom: 28px; }
+.role-pill { background: rgba(255, 255, 255, .15); padding: 8px 14px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.table-panel { padding: 8px 8px 16px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 720px; background: transparent; }
+th { font-weight: 700; color: var(--muted); }
+td, th { white-space: nowrap; }
+.mono { font-family: monospace; }
+.tab-toolbar { display: flex; justify-content: flex-end; padding: 16px 16px 4px; }
+.tab-toolbar fa-icon { margin-right: 6px; }
+.row-actions { white-space: nowrap; }
+.danger { color: #b42318; }

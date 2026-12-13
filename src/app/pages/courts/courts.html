@@ -1,0 +1,70 @@
+<app-page-title
+  title="Športna igrišča"
+  subtitle="Poišči igrišče po športu, kraju in opremljenosti."
+  [icon]="faMapLocationDot" />
+
+<div class="container layout">
+  <!-- Filtri -->
+  <aside class="panel filters">
+    <h2><fa-icon [icon]="faFilter" /> Filtri</h2>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Iskanje</mat-label>
+      <fa-icon matPrefix class="field-icon" [icon]="faMagnifyingGlass" />
+      <input matInput placeholder="Ime igrišča" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Šport</mat-label>
+      <mat-select value="vsi">
+        <mat-option value="vsi">Vsi športi</mat-option>
+        @for (s of sports; track s.value) {
+          <mat-option [value]="s.value">{{ s.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Kraj</mat-label>
+      <mat-select value="vsi">
+        <mat-option value="vsi">Vsi kraji</mat-option>
+        @for (c of cities; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <h3>Najvišja cena na uro</h3>
+    <mat-slider min="10" max="60" step="5" discrete class="full-width">
+      <input matSliderThumb value="50" />
+    </mat-slider>
+
+    <h3>Oprema</h3>
+    <mat-checkbox checked>Razsvetljava</mat-checkbox>
+    <mat-checkbox>Pokrito igrišče</mat-checkbox>
+    <mat-checkbox>Garderobe</mat-checkbox>
+
+    <div class="filter-actions">
+      <button mat-flat-button class="full-width">Uporabi filtre</button>
+      <button mat-button class="full-width"><fa-icon [icon]="faRotateLeft" /> Ponastavi</button>
+    </div>
+  </aside>
+
+  <!-- Rezultati -->
+  <section class="results">
+    <div class="results-head">
+      <p><strong>{{ courts.length }}</strong> igrišč najdenih</p>
+      <mat-chip-listbox aria-label="Hitri filtri" value="vsi">
+        <mat-chip-option value="vsi">Vsa</mat-chip-option>
+        <mat-chip-option value="danes">Prosto danes</mat-chip-option>
+        <mat-chip-option value="ocena">Ocena 4,5+</mat-chip-option>
+      </mat-chip-listbox>
+    </div>
+
+    <div class="cards">
+      @for (court of courts; track court.id) {
+        <app-court-card [court]="court" />
+      }
+    </div>
+  </section>
+</div>

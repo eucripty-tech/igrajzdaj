@@ -1,0 +1,16 @@
+.layout { display: grid; grid-template-columns: 290px 1fr; gap: 28px; margin-top: 32px; align-items: start; }
+.filters { position: sticky; top: 88px; display: flex; flex-direction: column; }
+.filters h2 { font-size: 1.15rem; margin-bottom: 18px; }
+.filters h2 fa-icon { color: var(--brand); margin-right: 6px; }
+.filters h3 { font-size: .9rem; color: var(--muted); margin: 6px 0 4px; font-weight: 600; }
+.filter-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.filter-actions button { height: 44px; }
+
+.results-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.results-head p { margin: 0; color: var(--muted); }
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+}

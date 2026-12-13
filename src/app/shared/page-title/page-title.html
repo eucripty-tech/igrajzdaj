@@ -1,0 +1,14 @@
+<section class="page-title">
+  <div class="container inner">
+    @if (icon(); as i) {
+      <span class="icon"><fa-icon [icon]="i" /></span>
+    }
+    <div class="text">
+      <h1>{{ title() }}</h1>
+      @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+      }
+    </div>
+    <div class="extra"><ng-content /></div>
+  </div>
+</section>

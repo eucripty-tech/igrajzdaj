@@ -1,0 +1,29 @@
+<footer class="footer">
+  <div class="container cols">
+    <div class="brand">
+      <div class="logo"><fa-icon [icon]="faBolt" /> <span>Igraj<strong>Zdaj</strong></span></div>
+      <p>Spletna aplikacija za hitro iskanje in rezervacijo športnih igrišč po Sloveniji.</p>
+    </div>
+    <div>
+      <h4>Navigacija</h4>
+      <a routerLink="/">Domov</a>
+      <a routerLink="/igrisca">Igrišča</a>
+      <a routerLink="/moje-rezervacije">Moje rezervacije</a>
+    </div>
+    <div>
+      <h4>Informacije</h4>
+      <a routerLink="/o-aplikaciji">O aplikaciji</a>
+      <a routerLink="/o-aplikaciji">Pogosta vprašanja</a>
+      <a routerLink="/o-aplikaciji">Pogoji uporabe</a>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <p><fa-icon [icon]="faEnvelope" /> info&#64;igrajzdaj.si</p>
+      <p><fa-icon [icon]="faPhone" /> 01 234 56 78</p>
+      <p><fa-icon [icon]="faLocationDot" /> Trg OF 13, Ljubljana</p>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="container">© {{ year }} IgrajZdaj · šolski projekt – čelni del aplikacije (Angular)</div>
+  </div>
+</footer>

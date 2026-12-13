@@ -1,0 +1,5 @@
+.content { margin-top: 32px; }
+.stats { margin-bottom: 28px; }
+.list { display: flex; flex-direction: column; gap: 14px; padding: 20px 0; }
+.new-btn { background: #fff !important; color: var(--brand-dark) !important; height: 44px; }
+.new-btn fa-icon { margin-right: 6px; }

@@ -1,0 +1,9 @@
+<div class="info-card">
+  @if (step()) {
+    <span class="step">{{ step() }}</span>
+  }
+  <span class="icon"><fa-icon [icon]="icon()" /></span>
+  <h3>{{ title() }}</h3>
+  <p>{{ text() }}</p>
+  <ng-content />
+</div>
