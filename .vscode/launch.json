@@ -2,11 +2,25 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Namestitev (Node.js, paketi, Git)",
+      "name": "Zaženi IgrajZdaj (npm start)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "zsh .vscode/setup-mac.sh",
+      "command": "export PATH=\"$HOME/.node/bin:$PATH\"; npm start",
       "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "ng serve (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: start",
+      "url": "http://localhost:4200/"
+    },
+    {
+      "name": "ng test (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: test",
+      "url": "http://localhost:9876/debug.html"
     }
   ]
 }

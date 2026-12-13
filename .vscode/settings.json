@@ -1,5 +1,8 @@
 {
   "npm.enableScriptExplorer": true,
   "npm.scriptExplorerAction": "run",
-  "explorer.openEditors.visible": 0
+  "terminal.integrated.env.osx": {
+    "PATH": "${env:HOME}/.node/bin:${env:PATH}",
+    "NG_CLI_ANALYTICS": "false"
+  }
 }
