@@ -3,7 +3,8 @@
 > Projektna naloga: **Načrtovanje spletne aplikacije in izdelava komponentno zasnovanega čelnega dela**
 > Avtor: **Tai Magdic** · Razred: *[razred]* · Mentor: *[ime učitelja]*
 > Obdobje: 4. 11. 2026 – 14. 12. 2026  
-> Repozitorij: https://github.com/eucripty-tech/igrajzdaj
+> Repozitorij: https://github.com/eucripty-tech/igrajzdaj  
+> Plan dela (GitHub Projects): https://github.com/users/eucripty-tech/projects/1
 
 **IgrajZdaj** je spletna aplikacija, v kateri uporabnik na enem mestu poišče športno igrišče (nogomet, košarka, tenis, odbojka), preveri proste termine in igrišče rezervira. Upravljavec (administrator) v aplikaciji ureja igrišča, rezervacije in uporabnike.
 
@@ -299,15 +300,17 @@ igrajzdaj/
 
 ## 12. Organizacija dela
 
-Za načrtovanje je uporabljena Kanban tabla s stolpci **Načrtovano – V delu – Zaključeno**. Vsaka naloga ima naslov, opis, rok, stanje in odgovorno osebo.
+Za načrtovanje je uporabljen **GitHub Projects** – tabla [IgrajZdaj – plan dela](https://github.com/users/eucripty-tech/projects/1) s stolpci **Todo (načrtovano) – In Progress (v delu) – Done (zaključeno)**. Vsaka naloga ima naslov, opis, rok, stanje in odgovorno osebo.
 
 - Posnetek table: [`docs/plan-dela/plan-dela-kanban.png`](docs/plan-dela/plan-dela-kanban.png)
 - Seznam vseh nalog: [`docs/plan-dela/plan-dela.csv`](docs/plan-dela/plan-dela.csv) – datoteko je mogoče uvoziti v Trello, MS Planner ali GitHub Projects.
-- Kanban tabla na GitHubu: https://github.com/eucripty-tech/igrajzdaj/blob/main/docs/plan-dela/plan-dela-kanban.png
+- Tabla v GitHub Projects: https://github.com/users/eucripty-tech/projects/1
 
 ![Plan dela](docs/plan-dela/plan-dela-kanban.png)
 
 ## 13. Tedenski dnevnik napredka
+
+Podroben dnevnik (porabljen čas, težave in rešitve, kaj sem se naučil) je v [`docs/DNEVNIK.md`](docs/DNEVNIK.md). Spodaj je povzetek.
 
 ### 1. teden (4. 11. – 10. 11.) – Načrtovanje projekta
 - **Načrtovano:** izbira ideje, opis problema in ciljne skupine, funkcionalnosti, vloge, podatkovni model, osnutki zaslonov, seznam komponent, plan dela, ustvarjanje projekta.
