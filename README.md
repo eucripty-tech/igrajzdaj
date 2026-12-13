@@ -2,7 +2,8 @@
 
 > Projektna naloga: **Načrtovanje spletne aplikacije in izdelava komponentno zasnovanega čelnega dela**
 > Avtor: **Tai Magdic** · Razred: *[razred]* · Mentor: *[ime učitelja]*
-> Obdobje: 4. 11. 2026 – 14. 12. 2026
+> Obdobje: 4. 11. 2026 – 14. 12. 2026  
+> Repozitorij: https://github.com/eucripty-tech/igrajzdaj
 
 **IgrajZdaj** je spletna aplikacija, v kateri uporabnik na enem mestu poišče športno igrišče (nogomet, košarka, tenis, odbojka), preveri proste termine in igrišče rezervira. Upravljavec (administrator) v aplikaciji ureja igrišča, rezervacije in uporabnike.
 
@@ -246,10 +247,11 @@ Primeri ikon in njihov pomen: `faBolt` (logotip), `faFutbol` / `faBasketball` / 
 ## 10. Namestitev in zagon
 
 **Predpogoji:** [Node.js](https://nodejs.org/) 20.19+ ali 22.12+ (priporočeno 22 LTS) in npm.
+Na avtorjevem Macu je Node.js 22 nameščen v `~/.node`; VS Code ga najde prek `.vscode/settings.json`.
 
 ```bash
 # 1. kloniraj repozitorij (ali razširi ZIP)
-git clone <URL-repozitorija>
+git clone https://github.com/eucripty-tech/igrajzdaj.git
 cd igrajzdaj
 
 # 2. namesti odvisnosti
@@ -301,7 +303,7 @@ Za načrtovanje je uporabljena Kanban tabla s stolpci **Načrtovano – V delu �
 
 - Posnetek table: [`docs/plan-dela/plan-dela-kanban.png`](docs/plan-dela/plan-dela-kanban.png)
 - Seznam vseh nalog: [`docs/plan-dela/plan-dela.csv`](docs/plan-dela/plan-dela.csv) – datoteko je mogoče uvoziti v Trello, MS Planner ali GitHub Projects.
-- Povezava do table v orodju: *[vstavi povezavo do Trello / GitHub Projects]*
+- Kanban tabla na GitHubu: https://github.com/eucripty-tech/igrajzdaj/blob/main/docs/plan-dela/plan-dela-kanban.png
 
 ![Plan dela](docs/plan-dela/plan-dela-kanban.png)
 
