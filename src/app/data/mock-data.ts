@@ -53,27 +53,27 @@ export const COURTS: Court[] = [
 export const RESERVATIONS: Reservation[] = [
   {
     id: 1021, courtId: 1, courtName: 'Športni park Tivoli – nogomet', sportLabel: 'Nogomet', city: 'Ljubljana',
-    userName: 'Ana Novak', day: '18', month: 'DEC', weekday: 'petek', date: '18. 12. 2026',
+    userName: 'Ana Novak', dateIso: '2026-12-18', day: '18', month: 'DEC', weekday: 'petek', date: '18. 12. 2026',
     from: '18:00', to: '19:00', price: 45, status: 'potrjena',
   },
   {
     id: 1022, courtId: 3, courtName: 'Teniški center Celje', sportLabel: 'Tenis', city: 'Celje',
-    userName: 'Ana Novak', day: '20', month: 'DEC', weekday: 'nedelja', date: '20. 12. 2026',
+    userName: 'Ana Novak', dateIso: '2026-12-20', day: '20', month: 'DEC', weekday: 'nedelja', date: '20. 12. 2026',
     from: '10:00', to: '12:00', price: 32, status: 'v čakanju',
   },
   {
     id: 1023, courtId: 2, courtName: 'Dvorana Lukna – košarka', sportLabel: 'Košarka', city: 'Maribor',
-    userName: 'Marko Kovač', day: '22', month: 'DEC', weekday: 'torek', date: '22. 12. 2026',
+    userName: 'Marko Kovač', dateIso: '2026-12-22', day: '22', month: 'DEC', weekday: 'torek', date: '22. 12. 2026',
     from: '20:00', to: '21:00', price: 38, status: 'potrjena',
   },
   {
     id: 1008, courtId: 5, courtName: 'Bonifika – mali nogomet', sportLabel: 'Nogomet', city: 'Koper',
-    userName: 'Ana Novak', day: '02', month: 'DEC', weekday: 'sreda', date: '2. 12. 2026',
+    userName: 'Ana Novak', dateIso: '2026-12-02', day: '02', month: 'DEC', weekday: 'sreda', date: '2. 12. 2026',
     from: '19:00', to: '20:00', price: 50, status: 'zaključena',
   },
   {
     id: 1003, courtId: 4, courtName: 'Odbojka na mivki Kranj', sportLabel: 'Odbojka', city: 'Kranj',
-    userName: 'Ana Novak', day: '24', month: 'NOV', weekday: 'torek', date: '24. 11. 2026',
+    userName: 'Ana Novak', dateIso: '2026-11-24', day: '24', month: 'NOV', weekday: 'torek', date: '24. 11. 2026',
     from: '17:00', to: '18:00', price: 20, status: 'preklicana',
   },
 ];

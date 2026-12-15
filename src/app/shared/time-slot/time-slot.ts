@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { SlotStatus } from '../../models/models';
 
 /**
@@ -13,6 +13,8 @@ import { SlotStatus } from '../../models/models';
 export class TimeSlot {
   readonly time = input.required<string>();
   readonly status = input<SlotStatus>('free');
+  /** Sproži se, ko uporabnik klikne prost termin. */
+  readonly picked = output<string>();
 
   protected label(): string {
     return this.status() === 'taken' ? 'Zasedeno' : this.status() === 'selected' ? 'Izbrano' : 'Prosto';

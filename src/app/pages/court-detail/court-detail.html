@@ -14,18 +14,21 @@
         <mat-tab label="Prosti termini">
           <div class="tab-body">
             <h3><fa-icon [icon]="faCalendarDay" /> Izberi dan</h3>
-            <mat-chip-listbox aria-label="Izbira dneva" value="18">
-              @for (d of days; track d.value) {
-                <mat-chip-option [value]="d.value">{{ d.label }}</mat-chip-option>
+            <mat-chip-listbox aria-label="Izbira dneva" [value]="selectedDay()" (change)="selectDay($event.value)">
+              @for (d of days; track d.iso) {
+                <mat-chip-option [value]="d.iso">{{ d.label }}</mat-chip-option>
               }
             </mat-chip-listbox>
 
-            <h3><fa-icon [icon]="faClock" /> Izberi uro</h3>
+            <h3><fa-icon [icon]="faClock" /> Izberi uro <span class="free-count">{{ freeCount() }} prostih terminov</span></h3>
             <div class="slots">
-              @for (slot of slots; track slot.time) {
-                <app-time-slot [time]="slot.time" [status]="slot.status" />
+              @for (slot of slots(); track slot.time) {
+                <app-time-slot [time]="slot.time" [status]="slot.status" (picked)="selectTime($event)" />
               }
             </div>
+            @if (freeCount() === 0) {
+              <p class="no-slots">Za ta dan ni več prostih terminov. Izberite drug dan.</p>
+            }
             <div class="legend">
               <span><i class="dot free"></i> Prosto</span>
               <span><i class="dot taken"></i> Zasedeno</span>
@@ -79,16 +82,23 @@
       </mat-card-header>
       <mat-card-content>
         <dl>
-          <div><dt><fa-icon [icon]="faCalendarDay" /> Datum</dt><dd>petek, 18. 12. 2026</dd></div>
-          <div><dt><fa-icon [icon]="faClock" /> Termin</dt><dd>18:00 – 19:00</dd></div>
+          <div><dt><fa-icon [icon]="faCalendarDay" /> Datum</dt><dd>{{ dayInfo().weekday }}, {{ dayInfo().date }}</dd></div>
+          <div>
+            <dt><fa-icon [icon]="faClock" /> Termin</dt>
+            <dd>
+              @if (selectedTime(); as t) { {{ t }} – {{ timeTo() }} } @else { <span class="hint">izberite uro</span> }
+            </dd>
+          </div>
           <div><dt><fa-icon [icon]="faLocationDot" /> Lokacija</dt><dd>{{ court().city }}</dd></div>
-          <div><dt><fa-icon [icon]="faEuroSign" /> Cena</dt><dd>{{ court().pricePerHour }} €</dd></div>
+          <div><dt><fa-icon [icon]="faEuroSign" /> Cena</dt><dd>{{ court().pricePerHour }} € / uro</dd></div>
         </dl>
         <mat-divider />
-        <div class="total"><span>Skupaj</span><strong>{{ court().pricePerHour }},00 €</strong></div>
+        <div class="total"><span>Skupaj</span><strong>{{ selectedTime() ? court().pricePerHour : 0 }},00 €</strong></div>
       </mat-card-content>
       <mat-card-actions class="summary-actions">
-        <a mat-flat-button routerLink="/moje-rezervacije" class="full-width">Potrdi rezervacijo</a>
+        <button mat-flat-button type="button" class="full-width" [disabled]="!selectedTime()" (click)="confirm()">
+          Potrdi rezervacijo
+        </button>
       </mat-card-actions>
       <p class="note"><fa-icon [icon]="faCircleInfo" /> Plačilo na lokaciji. Brezplačna odpoved do 24 ur pred terminom.</p>
     </mat-card>

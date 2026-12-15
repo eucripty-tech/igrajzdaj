@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -17,7 +17,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { PageTitle } from '../../shared/page-title/page-title';
 import { StatCard } from '../../shared/stat-card/stat-card';
-import { COURTS, RESERVATIONS, USERS, statusClass } from '../../data/mock-data';
+import { COURTS, USERS, statusClass } from '../../data/mock-data';
+import { ReservationService } from '../../data/reservation.service';
 
 /** Administratorska plošča – upravljanje rezervacij, igrišč in uporabnikov (samo vloga administrator). */
 @Component({
@@ -27,7 +28,7 @@ import { COURTS, RESERVATIONS, USERS, statusClass } from '../../data/mock-data';
   styleUrl: './admin.css',
 })
 export class Admin {
-  protected readonly reservations = RESERVATIONS;
+  protected readonly reservations = inject(ReservationService).all;
   protected readonly courts = COURTS;
   protected readonly users = USERS;
   protected readonly statusClass = statusClass;

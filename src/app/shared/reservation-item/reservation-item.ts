@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
@@ -20,6 +20,8 @@ export class ReservationItem {
   readonly reservation = input.required<Reservation>();
   /** Ali naj se prikažejo gumbi za upravljanje rezervacije */
   readonly showActions = input<boolean>(true);
+  /** Sproži se ob kliku na »Prekliči« (vrne id rezervacije). */
+  readonly cancelled = output<number>();
 
   protected readonly statusClass = statusClass;
   protected readonly faClock = faClock;

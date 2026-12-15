@@ -50,6 +50,8 @@ export interface Reservation {
   sportLabel: string;
   city: string;
   userName: string;
+  /** datum v obliki YYYY-MM-DD */
+  dateIso: string;
   day: string;
   month: string;
   weekday: string;

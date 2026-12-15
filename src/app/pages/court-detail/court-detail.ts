@@ -1,5 +1,6 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -22,13 +23,14 @@ import {
 import { PageTitle } from '../../shared/page-title/page-title';
 import { TimeSlot } from '../../shared/time-slot/time-slot';
 import { SPORT_ICONS } from '../../shared/court-card/court-card';
-import { COURTS, REVIEWS, TIME_SLOTS } from '../../data/mock-data';
+import { COURTS, REVIEWS } from '../../data/mock-data';
+import { ReservationService, describeDate } from '../../data/reservation.service';
 
 /** Podrobnosti igrišča, prikaz prostih terminov in povzetek rezervacije. */
 @Component({
   selector: 'app-court-detail',
   imports: [
-    RouterLink, MatButtonModule, MatCardModule, MatChipsModule, MatDividerModule, MatTabsModule,
+    MatButtonModule, MatSnackBarModule, MatCardModule, MatChipsModule, MatDividerModule, MatTabsModule,
     FaIconComponent, PageTitle, TimeSlot,
   ],
   templateUrl: './court-detail.html',
@@ -40,15 +42,46 @@ export class CourtDetail {
 
   protected readonly court = computed(() => COURTS.find((c) => c.id === Number(this.id())) ?? COURTS[0]);
   protected readonly sportIcon = computed(() => SPORT_ICONS[this.court().sport]);
-  protected readonly slots = TIME_SLOTS;
   protected readonly reviews = REVIEWS;
-  protected readonly days = [
-    { value: '18', label: 'pet 18. 12.' },
-    { value: '19', label: 'sob 19. 12.' },
-    { value: '20', label: 'ned 20. 12.' },
-    { value: '21', label: 'pon 21. 12.' },
-    { value: '22', label: 'tor 22. 12.' },
-  ];
+
+  private readonly reservations = inject(ReservationService);
+  private readonly router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
+
+  /** Dnevi, ki jih je mogoče izbrati (danes + 6 dni). */
+  protected readonly days = this.reservations.nextDays(7);
+  protected readonly selectedDay = signal(this.days[0].iso);
+  protected readonly selectedTime = signal<string | null>(null);
+
+  /** Termini za izbrani dan – se samodejno posodobijo ob spremembi dneva ali ure. */
+  protected readonly slots = computed(() =>
+    this.reservations.slotsFor(this.court(), this.selectedDay(), this.selectedTime()),
+  );
+  protected readonly freeCount = computed(() => this.slots().filter((s) => s.status !== 'taken').length);
+  protected readonly dayInfo = computed(() => describeDate(this.selectedDay()));
+  protected readonly timeTo = computed(() => {
+    const t = this.selectedTime();
+    return t ? `${String(Number(t.slice(0, 2)) + 1).padStart(2, '0')}:00` : '';
+  });
+
+  protected selectDay(iso: string | undefined): void {
+    if (!iso) return;
+    this.selectedDay.set(iso);
+    this.selectedTime.set(null);
+  }
+
+  protected selectTime(time: string): void {
+    this.selectedTime.set(this.selectedTime() === time ? null : time);
+  }
+
+  protected confirm(): void {
+    const time = this.selectedTime();
+    if (!time) return;
+    const r = this.reservations.add(this.court(), this.selectedDay(), time);
+    this.selectedTime.set(null);
+    this.snackBar.open(`Rezervacija potrjena: ${r.courtName}, ${r.date} ob ${r.from}`, 'V redu', { duration: 5000 });
+    this.router.navigate(['/moje-rezervacije']);
+  }
 
   protected readonly faCalendarDay = faCalendarDay;
   protected readonly faCircleInfo = faCircleInfo;

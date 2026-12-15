@@ -21,7 +21,7 @@
   @if (showActions()) {
     <div class="buttons">
       <a mat-stroked-button [routerLink]="['/igrisca', reservation().courtId]">Igrišče</a>
-      <button mat-button class="cancel"><fa-icon [icon]="faXmark" /> Prekliči</button>
+      <button mat-button type="button" class="cancel" (click)="cancelled.emit(reservation().id)"><fa-icon [icon]="faXmark" /> Prekliči</button>
     </div>
   }
 </article>

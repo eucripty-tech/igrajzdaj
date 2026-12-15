@@ -15,7 +15,7 @@
       <!-- Rezervacije -->
       <mat-tab label="Rezervacije">
         <div class="table-wrap">
-          <table mat-table [dataSource]="reservations">
+          <table mat-table [dataSource]="reservations()">
             <ng-container matColumnDef="id">
               <th mat-header-cell *matHeaderCellDef>ID</th>
               <td mat-cell *matCellDef="let r" class="mono">#{{ r.id }}</td>

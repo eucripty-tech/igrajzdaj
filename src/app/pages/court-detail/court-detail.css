@@ -45,7 +45,10 @@ dd { margin: 0; font-weight: 600; }
 .total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 4px; font-size: 1.1rem; }
 .total strong { font-size: 1.4rem; color: var(--brand-dark); }
 .summary-actions { padding: 8px 16px !important; }
-.summary-actions a { height: 48px; }
+.summary-actions button { height: 48px; }
+.hint { color: var(--muted); font-weight: 400; font-style: italic; }
+.free-count { font-size: .8rem; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.no-slots { color: #b42318; margin-top: 12px; }
 .note { font-size: .82rem; color: var(--muted); padding: 0 16px 12px; margin: 0; }
 
 @media (max-width: 960px) {

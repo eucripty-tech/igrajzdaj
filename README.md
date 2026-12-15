@@ -51,8 +51,8 @@ Rezervacija športnega igrišča danes pogosto pomeni klicanje upravljavca, čak
 | 1 | **Registracija, prijava, odjava** | Ustvarjanje računa, prijava z e-pošto in geslom, odjava. | ✅ vizualni obrazci |
 | 2 | **Iskanje in filtriranje igrišč** | Iskanje po imenu, filtri po športu, kraju, ceni in opremi. | ✅ vizualni prikaz |
 | 3 | **Podrobnosti igrišča** | Opis, oprema, ocene, delovni čas, cena. | ✅ |
-| 4 | **Prikaz prostih terminov in rezervacija** | Izbira dneva in ure, povzetek in potrditev rezervacije. | ✅ vizualni prikaz |
-| 5 | **Upravljanje lastnih rezervacij** | Pregled prihajajočih in preteklih rezervacij, preklic. | ✅ vizualni prikaz |
+| 4 | **Prikaz prostih terminov in rezervacija** | Izbira dneva in ure, povzetek in potrditev rezervacije. | ✅ deluje (shranjeno v brskalniku) |
+| 5 | **Upravljanje lastnih rezervacij** | Pregled prihajajočih in preteklih rezervacij, preklic. | ✅ deluje (shranjeno v brskalniku) |
 | 6 | **Ocenjevanje igrišč** | Uporabnik po odigranem terminu igrišče oceni (1–5) in komentira. | ✅ prikaz ocen |
 | 7 | **Administracija** | Dodajanje/urejanje/brisanje igrišč, pregled vseh rezervacij in uporabnikov. | ✅ tabele |
 | 8 | **Informacijske vsebine** | O aplikaciji, pogosta vprašanja, kontakt, pogoji uporabe. | ✅ |
@@ -186,7 +186,11 @@ Vse sprejemajo podatke prek vhodov `input()` / `input.required()`.
 | `About` | `app-about` | `/o-aplikaciji` |
 | `NotFound` | `app-not-found` | `**` |
 
-Podstrani se nalagajo leno (`loadComponent`), zato je začetni paket manjši.
+Vse strani so del glavnega paketa, zato se odprejo takoj.
+
+### Storitev `ReservationService` (`data/reservation.service.ts`)
+
+Upravlja rezervacije s signali (`signal`, `computed`) in jih shranjuje v `localStorage` brskalnika: prikaz prostih terminov za izbrani dan, dodajanje rezervacije, preklic, prihajajoče in pretekle rezervacije. Komponenti `TimeSlot` (`picked`) in `ReservationItem` (`cancelled`) sporočata klike nadrejeni komponenti prek `output()`. V naslednji fazi bo storitev namesto `localStorage` klicala REST API.
 
 ## 8. Angular Material in Font Awesome
 
@@ -356,7 +360,7 @@ V tej fazi **ni** implementirano (skladno z navodili):
 - podatkovna baza in trajno shranjevanje,
 - dejanska registracija, prijava in odjava,
 - avtorizacija (zaščita poti po vlogah),
-- delovanje filtrov, izbire termina in potrjevanja rezervacije,
+- delovanje filtrov (iskanje, šport, kraj, cena),
 - pošiljanje e-pošte (potrdila, kontaktni obrazec).
 
 ### Načrt nadaljnjega razvoja

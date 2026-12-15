@@ -60,7 +60,11 @@
     </div>
     <a routerLink="/moje-rezervacije" class="more">Vse rezervacije <fa-icon [icon]="faArrowRight" /></a>
   </div>
-  <app-reservation-item [reservation]="nextReservation" />
+  @if (nextReservation(); as r) {
+    <app-reservation-item [reservation]="r" [showActions]="false" />
+  } @else {
+    <div class="panel">Trenutno nimate prihajajočih rezervacij. <a routerLink="/igrisca">Rezervirajte igrišče</a>.</div>
+  }
 </section>
 
 <!-- Priljubljena igrišča -->

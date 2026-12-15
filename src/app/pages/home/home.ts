@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -20,7 +20,8 @@ import { CourtCard } from '../../shared/court-card/court-card';
 import { StatCard } from '../../shared/stat-card/stat-card';
 import { InfoCard } from '../../shared/info-card/info-card';
 import { ReservationItem } from '../../shared/reservation-item/reservation-item';
-import { CITIES, COURTS, RESERVATIONS, SPORTS } from '../../data/mock-data';
+import { CITIES, COURTS, SPORTS } from '../../data/mock-data';
+import { ReservationService } from '../../data/reservation.service';
 
 /** Domača stran: uvod, hitro iskanje, statistika, priljubljena igrišča, postopek. */
 @Component({
@@ -34,7 +35,8 @@ import { CITIES, COURTS, RESERVATIONS, SPORTS } from '../../data/mock-data';
 })
 export class Home {
   protected readonly featured = COURTS.slice(0, 3);
-  protected readonly nextReservation = RESERVATIONS[0];
+  private readonly reservations = inject(ReservationService);
+  protected readonly nextReservation = computed(() => this.reservations.upcoming()[0]);
   protected readonly sports = SPORTS;
   protected readonly cities = CITIES;
 

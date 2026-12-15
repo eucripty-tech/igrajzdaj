@@ -5,7 +5,7 @@
   font: inherit; border: 1.5px solid #c7cbff; background: #f4f5ff; color: var(--brand-dark);
   transition: background .15s, border-color .15s;
 }
-.slot:hover:not(:disabled) { border-color: var(--brand); background: #e6e8ff; }
+.slot:hover:not(:disabled):not([data-status='selected']) { border-color: var(--brand); background: #e6e8ff; }
 .time { font-weight: 700; font-size: 1rem; }
 .state { font-size: .72rem; opacity: .8; }
 .slot[data-status='taken'] { background: #f3f4f3; border-color: #e3e6e3; color: #a0a2b8; cursor: not-allowed; text-decoration: line-through; }

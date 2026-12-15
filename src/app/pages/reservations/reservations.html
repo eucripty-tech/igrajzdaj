@@ -4,23 +4,27 @@
 
 <div class="container content">
   <div class="grid-3 stats">
-    <app-stat-card [icon]="faCalendarCheck" [value]="'' + upcoming.length" label="prihajajoče rezervacije" />
-    <app-stat-card [icon]="faClockRotateLeft" value="12" label="odigranih terminov" tone="blue" />
-    <app-stat-card [icon]="faEuroSign" value="384 €" label="skupaj porabljeno" tone="orange" />
+    <app-stat-card [icon]="faCalendarCheck" [value]="'' + upcoming().length" label="prihajajoče rezervacije" />
+    <app-stat-card [icon]="faClockRotateLeft" [value]="'' + past().length" label="preteklih in preklicanih" tone="blue" />
+    <app-stat-card [icon]="faEuroSign" [value]="totalSpent() + ' €'" label="skupaj porabljeno" tone="orange" />
   </div>
 
   <mat-tab-group mat-stretch-tabs="false" class="tabs">
-    <mat-tab label="Prihajajoče ({{ upcoming.length }})">
+    <mat-tab label="Prihajajoče ({{ upcoming().length }})">
       <div class="list">
-        @for (r of upcoming; track r.id) {
-          <app-reservation-item [reservation]="r" />
+        @for (r of upcoming(); track r.id) {
+          <app-reservation-item [reservation]="r" (cancelled)="cancel($event)" />
+        } @empty {
+          <p class="empty">Nimate prihajajočih rezervacij. <a routerLink="/igrisca">Poiščite igrišče</a> in rezervirajte termin.</p>
         }
       </div>
     </mat-tab>
-    <mat-tab label="Pretekle ({{ past.length }})">
+    <mat-tab label="Pretekle in preklicane ({{ past().length }})">
       <div class="list">
-        @for (r of past; track r.id) {
+        @for (r of past(); track r.id) {
           <app-reservation-item [reservation]="r" [showActions]="false" />
+        } @empty {
+          <p class="empty">Še ni preteklih rezervacij.</p>
         }
       </div>
     </mat-tab>
